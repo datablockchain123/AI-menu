@@ -15,7 +15,7 @@ from docx.oxml import OxmlElement
 import os
 
 IMG_DIR = "/home/admin/caipu_work/images"
-OUT = "/home/admin/caipu_work/家常菜谱-03_1.docx"
+OUT = "/home/admin/caipu_work/家常菜谱-v1.0.docx"
 
 RED  = RGBColor(0x8B, 0x1A, 0x1A)  # 中国红
 GOLD = RGBColor(0xC9, 0xA9, 0x61)  # 暗金
@@ -24,34 +24,30 @@ CREAM= "FDF6E3"
 
 SECTIONS = [
     ("凉 菜","Cold Dishes",[
-        ("01","拍黄瓜"),("02","凉拌豆腐"),("03","干豆腐拌黄瓜丝"),
-        ("39","凉拌菠菜"),
+        ("01","拍黄瓜"),("02","凉拌豆腐"),("03","干豆腐拌黄瓜丝"),("04","凉拌菠菜"),
     ]),
     ("热 菜","Hot Dishes",[
-        ("04","炖鱼"),("05","炖排骨"),("06","红烧大虾"),
-        ("07","西红柿炒鸡蛋"),("08","鸡蛋炒西葫芦"),("09","大葱炒鸡蛋"),
-        ("10","炒西葫芦"),("11","鸡蛋洋葱"),("12","肉末土豆胡萝卜"),
-        ("13","炒油麦菜"),("14","炒豆芽"),("15","胡萝卜大头菜"),
-        ("16","蒜香西兰花"),("17","蒜泥白肉"),("18","青菜豆腐"),
-        ("19","肉末豆腐"),("20","西兰花牛肉蘑菇"),("21","炖鸡翅"),
-        ("22","炖鸡腿土豆"),("23","牛肉土豆胡萝卜"),("24","排骨炖豆角"),
-        ("40","猪肚青椒"),
+        ("01","炖鱼"),("02","炖排骨"),("03","红烧大虾"),("04","西红柿炒鸡蛋"),
+        ("05","鸡蛋炒西葫芦"),("06","大葱炒鸡蛋"),("07","炒西葫芦"),("08","鸡蛋洋葱"),
+        ("09","肉末土豆胡萝卜"),("10","炒油麦菜"),("11","炒豆芽"),("12","胡萝卜大头菜"),
+        ("13","蒜香西兰花"),("14","蒜泥白肉"),("15","青菜豆腐"),("16","肉末豆腐"),
+        ("17","西兰花牛肉蘑菇"),("18","炖鸡翅"),("19","炖鸡腿土豆"),("20","牛肉土豆胡萝卜"),
+        ("21","排骨炖豆角"),("22","猪肚青椒"),("23","三文鱼"),
     ]),
     ("汤 品","Soups",[
-        ("25","白萝卜虾皮汤"),("26","菠菜汤"),("27","西红柿汤"),
-        ("28","冬瓜虾皮汤"),("29","黄瓜蛋花汤"),("30","排骨冬瓜汤"),
+        ("01","白萝卜虾皮汤"),("02","菠菜汤"),("03","西红柿汤"),("04","冬瓜虾皮汤"),
+        ("05","黄瓜蛋花汤"),("06","排骨冬瓜汤"),
     ]),
     ("主 食","Staples",[
-        ("31","米饭"),("32","馒头"),("33","蛋炒饭"),
-        ("34","意大利面"),("35","炒米粉"),("36","炒面"),
-        ("37","炸酱面"),("38","牛肉面"),
+        ("01","米饭"),("02","馒头"),("03","蛋炒饭"),("04","意大利面"),("05","炒米粉"),
+        ("06","炒面"),("07","炸酱面"),("08","牛肉面"),
     ]),
 ]
 
 WEEK_PLAN = [
     # day, lunch_quick, dinner_cold, dinner_hot, dinner_soup, dinner_staple
     ("周一","西红柿炒鸡蛋 + 米饭",      "拍黄瓜",        "炖排骨 / 炒油麦菜",       "白萝卜虾皮汤", "米饭"),
-    ("周二","蛋炒饭",                  "凉拌豆腐",      "西红柿炒鸡蛋 / 蒜香西兰花","菠菜汤",       "馒头"),
+    ("周二","蛋炒饭",                  "凉拌豆腐",      "三文鱼 / 蒜香西兰花",     "菠菜汤",       "馒头"),
     ("周三","炒面",                    "干豆腐拌黄瓜丝","红烧大虾 / 炒豆芽",        "西红柿汤",     "米饭"),
     ("周四","肉末豆腐 + 米饭",          "拍黄瓜",        "炖鸡翅 / 炒西葫芦",       "黄瓜蛋花汤",   "米饭"),
     ("周五","炒米粉",                  "凉拌豆腐",      "肉末土豆胡萝卜 / 炒油麦菜","冬瓜虾皮汤",   "馒头"),
@@ -91,6 +87,7 @@ MM_DISH = {
     "牛肉土豆胡萝卜": "အမဲသား အာလူး မုန်လာဥနီ ဟင်းချက်",
     "排骨炖豆角":     "ဝက်နံရိုး ပဲသီးရှည် ဟင်းချက်",
     "猪肚青椒":       "ဝက်ဝမ်းဗိုက် ငရုတ်သီးစိမ်း ကြော်",
+    "三文鱼":         "ဆော်လမွန် ငါး",
     # 汤 品 — ဟင်းချို
     "白萝卜虾皮汤":   "မုန်လာဥဖြူ ပုဇွန်ခြောက် ဟင်းချို",
     "菠菜汤":         "ဟင်းနုနွယ်ရွက် ဟင်းချို",
@@ -390,7 +387,7 @@ p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 set_font(p.add_run("（在 Word 中按 Ctrl+A 后 F9 可刷新页码）"),
          name="楷体", eastasia="楷体", size=10, color=GOLD)
 
-for title_cn, title_en, dishes in SECTIONS:
+for _ci, (title_cn, title_en, dishes) in enumerate(SECTIONS, start=1):
     # section sub-header
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(2)
@@ -432,7 +429,7 @@ for title_cn, title_en, dishes in SECTIONS:
                      name=MM_FONT, eastasia=MM_FONT, size=mm_size, color=GOLD)
         set_font(cp.add_run("\t"),
                  name="楷体", eastasia="楷体", size=cn_size, color=BLACK)
-        add_pageref(cp, f"dish_{idx}",
+        add_pageref(cp, f"dish_{_ci}_{idx}",
                     {"name": "楷体", "eastasia": "楷体",
                      "size": cn_size, "color": RED, "bold": True})
 
@@ -478,7 +475,8 @@ def section_title(title_cn, title_en, chapter_roman, dish_count):
     # NOTE: no trailing add_page_break — dish_grid's first batch carries its own
     # pageBreakBefore to start a new page cleanly.
 
-def dish_grid(dishes, cols=2, rows_per_page=3):
+def dish_grid(dishes, cat_num, cols=2, rows_per_page=3):
+    """cat_num: 1=凉菜 2=热菜 3=汤品 4=主食. Image filename is `{cat_num}_{idx}_{name}.jpg`."""
     per_page = cols * rows_per_page
     for pi in range(0, len(dishes), per_page):
         batch = dishes[pi:pi+per_page]
@@ -503,7 +501,7 @@ def dish_grid(dishes, cols=2, rows_per_page=3):
             set_cell_margin(img_cell, 60, 120, 10, 120)
             p = img_cell.paragraphs[0]
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            img_path = os.path.join(IMG_DIR, f"{idx}_{name}.jpg")
+            img_path = os.path.join(IMG_DIR, f"{cat_num}_{idx}_{name}.jpg")
             if os.path.exists(img_path):
                 p.add_run().add_picture(img_path, width=Cm(6.8), height=Cm(5.1))
             # name cell (No. badge + Chinese + Burmese)
@@ -524,7 +522,7 @@ def dish_grid(dishes, cols=2, rows_per_page=3):
             pn.paragraph_format.space_after = Pt(0)
             set_font(pn.add_run(name), name="华文行楷", eastasia="华文行楷",
                      size=22, color=RED, bold=True)
-            add_bookmark(pn, f"dish_{idx}")
+            add_bookmark(pn, f"dish_{cat_num}_{idx}")
             # Line 3: Burmese name (gold)
             mm_name = MM_DISH.get(name, "")
             if mm_name:
@@ -553,7 +551,7 @@ def dish_grid(dishes, cols=2, rows_per_page=3):
 _ROMANS = ["I", "II", "III", "IV", "V", "VI"]
 for _i, (title_cn, title_en, dishes) in enumerate(SECTIONS):
     section_title(title_cn, title_en, _ROMANS[_i], len(dishes))
-    dish_grid(dishes)
+    dish_grid(dishes, cat_num=_i + 1)
 
 # ---- Weekly plan page ----
 p = doc.add_paragraph()
